@@ -19,6 +19,7 @@
 package net.geoprism.registry.service.business;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.commongeoregistry.adapter.metadata.HierarchyNode;
 import org.commongeoregistry.adapter.metadata.HierarchyType;
@@ -42,14 +43,19 @@ public interface HierarchyTypeBusinessServiceIF
   /*
    * Gets a ServerHierarchyType from the cache or returns null if doesn't exist
    */
-  public ServerHierarchyType get(String code);
+  public ServerHierarchyType getOrThrow(String code);
 
-  public ServerHierarchyType get(TypeInfo type);
+  public ServerHierarchyType getOrThrow(TypeInfo type);
 
   /*
    * Creates a new non cached ServerHierarchyType from the database object
    */
-  public ServerHierarchyType get(HierarchicalRelationshipType hierarchicalRelationship);
+  public ServerHierarchyType getOrThrow(HierarchicalRelationshipType hierarchicalRelationship);
+  
+  Optional<ServerHierarchyType> get(TypeInfo type);
+  
+  Optional<ServerHierarchyType> get(String code);
+
 
   /*
    * Creates a new non cached ServerHierarchyType from the database object
