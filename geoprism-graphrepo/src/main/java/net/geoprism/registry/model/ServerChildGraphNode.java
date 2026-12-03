@@ -118,7 +118,7 @@ public class ServerChildGraphNode extends ServerGraphNode
 
       EdgeTypeBusinessServiceIF service = ServiceFactory.getBean(EdgeTypeBusinessServiceIF.class);
 
-      graphType = service.getByCode(graphTypeClass, graphCode);
+      graphType = service.getByCodeOrThrow(graphTypeClass, graphCode);
     }
 
     Date startDate = null;

@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
@@ -458,7 +459,7 @@ public class HierarchyTypeBusinessService implements HierarchyTypeBusinessServic
       hierarchicalRelationship.setSequence(dto.getSequenceNumber());
       hierarchicalRelationship.apply();
 
-      ServerHierarchyType sht = this.get(hierarchicalRelationship);
+      ServerHierarchyType sht = this.getOrThrow(hierarchicalRelationship);
 
       new HierarchicalRelationshipTypeCacheEventCommand(sht, CacheEventType.CREATE).doIt();
 
@@ -588,22 +589,35 @@ public class HierarchyTypeBusinessService implements HierarchyTypeBusinessServic
   }
 
   @Override
-  public ServerHierarchyType get(String code)
+  public ServerHierarchyType getOrThrow(String code)
   {
     return ServerHierarchyType.get(code);
   }
 
   @Override
-  public ServerHierarchyType get(TypeInfo type)
+  public ServerHierarchyType getOrThrow(TypeInfo type)
   {
     return ServerHierarchyType.get(type);
   }
 
-  public ServerHierarchyType get(HierarchicalRelationshipType hierarchicalRelationship)
+  @Override
+  public ServerHierarchyType getOrThrow(HierarchicalRelationshipType hierarchicalRelationship)
   {
     return this.get(hierarchicalRelationship, true);
   }
-
+  
+  @Override
+  public Optional<ServerHierarchyType> get(String code)
+  {
+    return Optional.ofNullable(ServerHierarchyType.get(code, false));
+  }
+  
+  @Override
+  public Optional<ServerHierarchyType> get(TypeInfo type)
+  {
+    return Optional.ofNullable(ServerHierarchyType.get(type.getTypeCode(), false));
+  }
+  
   /**
    * 
    * @param universalRelationship

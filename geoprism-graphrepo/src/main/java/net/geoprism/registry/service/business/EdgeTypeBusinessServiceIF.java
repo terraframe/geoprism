@@ -19,6 +19,7 @@
 package net.geoprism.registry.service.business;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.commongeoregistry.adapter.metadata.GraphTypeDTO;
 import org.springframework.stereotype.Component;
@@ -35,10 +36,14 @@ public interface EdgeTypeBusinessServiceIF
 
   public List<EdgeType> getGraphTypes(String... typeCodes);
 
-  <T extends EdgeType> T getByCode(TypeInfo info);
+  <T extends EdgeType> T getByCodeOrThrow(TypeInfo info);
 
-  <T extends EdgeType> T getByCode(String relationshipType, String code);
+  <T extends EdgeType> T getByCodeOrThrow(String relationshipType, String code);
 
   <T extends EdgeType> T resolve(GraphTypeReference ref);
+
+  <T extends EdgeType> Optional<T> getByCode(String relationshipType, String code);
+
+  <T extends EdgeType> Optional<T> getByCode(TypeInfo info);
 
 }
